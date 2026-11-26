@@ -1464,11 +1464,11 @@ function drawRider(ang,sp){                       // sp: 0 — сидит, 1 —
   const sc=1,hip=[lerp(-24,-8,sp),lerp(-126,-140,sp)],a=lerp(.95,1.12,sp);
   const sh=[hip[0]+54*Math.sin(a),hip[1]-54*Math.cos(a)],hd=[sh[0]+15,sh[1]-19];
   const p1=pedal(ang,0),p2=pedal(ang,1);
+  chLegIK(hip,[p2[0]+2,p2[1]-5],-1,sc,true);       // дальняя нога — за рамой тренажёра
+  chArm(sh,GRIP,1,sc,0,true);                      // дальняя рука — за рулём и рамой
   drawBike(ang);
-  chLegIK(hip,[p2[0]+2,p2[1]-5],-1,sc,true);       // дальняя нога — позади тренажёра
-  chArm(sh,GRIP,1,sc,0,true);
   chTorso(hip,sh,sc);chNeck(sh,hd,sc);chHead(hd[0],hd[1],1,sc);
-  chLegIK(hip,[p1[0]+2,p1[1]-5],-1,sc);
+  chLegIK(hip,[p1[0]+2,p1[1]-5],-1,sc);            // ближняя нога — перед рамой
   chArm(sh,GRIP,1,sc,0);
 }
 // Выноска: педали, синхронные с основной моделью. Зелёная зона — «жми», остаток дуги — сколько ещё держать
